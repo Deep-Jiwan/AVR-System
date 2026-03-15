@@ -1,0 +1,37 @@
+{
+  "pipeline": {
+    "max_findings_to_fix": 30,
+    "max_fix_attempts": 1,
+    "min_pylint_score": 2.0,
+    "prompts_module": "new_prompts"
+  },
+  "llm": {
+    "provider": "openrouter",
+    "model": "deepseek/deepseek-v3.2",
+    "temperature": 0.1,
+    "max_tokens": 8000
+  },
+  "repository": {
+    "local_path": "../context_builder/repo",
+    "url": "https://github.com/Deep-Jiwan/vul-python-app",
+    "main_branch": "main"
+  },
+  "artifacts": {
+    "filtered_context": "../artifacts/filtered_context.json"
+  },
+  "validation": {
+    "run_pylint": false,
+    "run_tests": false,
+    "run_pycompile": false,
+    "enforce_minimality": false,
+    "run_code_repair": false,
+    "pylint_target": "changed_file"
+  },
+  "coverage": {
+    "enabled": true,
+    "repo_path": "../context_builder/repo",
+    "pytest_command": "pytest -m \"not network\" --cov=. --cov-report=json --cov-report=term",
+    "baseline_file": "../artifacts/baseline_coverage.json",
+    "coverage_file": "coverage.json"
+  }
+}

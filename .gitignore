@@ -1,0 +1,14 @@
+.venv
+.env
+artifacts
+context_builder/repo
+research papers
+Paper
+docs
+llm/reports
+reports
+tests
+commands.md
+debug_sarif.py
+derepo.ps1
+other
